@@ -1,0 +1,15 @@
+name: rnaseq
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - fastqc
+  - fastp
+  - hisat2
+  - samtools
+  - subread
+  - multiqc
+  - bioconductor-deseq2
+  - r-ggplot2
+  - r-pheatmap
