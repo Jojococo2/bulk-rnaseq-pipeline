@@ -1,0 +1,5 @@
+sample_id,condition,read1,read2
+ctrl_1,control,data/raw/ctrl_1_R1.fastq.gz,data/raw/ctrl_1_R2.fastq.gz
+ctrl_2,control,data/raw/ctrl_2_R1.fastq.gz,data/raw/ctrl_2_R2.fastq.gz
+treat_1,treated,data/raw/treat_1_R1.fastq.gz,data/raw/treat_1_R2.fastq.gz
+treat_2,treated,data/raw/treat_2_R1.fastq.gz,data/raw/treat_2_R2.fastq.gz

@@ -1,0 +1,22 @@
+# Raw data and heavy outputs
+data/
+results/
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.sam
+*.bam
+*.bai
+*.ht2
+*.gtf
+*.gff
+*.fa
+*.fna
+
+# Logs and OS/editor clutter
+*.log
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/
