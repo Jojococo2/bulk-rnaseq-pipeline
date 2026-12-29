@@ -10,9 +10,9 @@ mkdir -p "$OUT_FASTQC" "$OUT_MULTIQC"
 
 FASTQ_FILES=()
 while IFS=, read -r sample_id condition read1 read2; do
-    sample_id="${sample_id\%$'\r'}"
-    read1="${read1\%$'\r'}"
-    read2="${read2\%$'\r'}"
+    sample_id="${sample_id%$'\r'}"
+    read1="${read1%$'\r'}"
+    read2="${read2%$'\r'}"
     [[ -z "$sample_id" ]] && continue
 
     if [[ ! -f "$read1" ]]; then
@@ -36,7 +36,7 @@ if [[ ${#FASTQ_FILES[@]} -eq 0 ]]; then
 fi
 
 echo "Running FastQC on ${#FASTQ_FILES[@]} raw FASTQ file(s)..."
-fastqc -t "$THREADS" -o "$OUT_FASTQC" "${FASTQ_FILES[@]}"
+fastqc -t "$THREADS" --outdir "$OUT_FASTQC" "${FASTQ_FILES[@]}"
 
 echo "Aggregating raw QC metrics with MultiQC..."
 multiqc "$OUT_FASTQC" -o "$OUT_MULTIQC" --force

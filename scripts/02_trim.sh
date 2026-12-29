@@ -11,9 +11,9 @@ mkdir -p "$TRIM_DIR" "$FASTP_DIR" "$OUT_FASTQC" "$OUT_MULTIQC"
 
 TRIMMED_FILES=()
 while IFS=, read -r sample_id condition read1 read2; do
-    sample_id="${sample_id\%$'\r'}"
-    read1="${read1\%$'\r'}"
-    read2="${read2\%$'\r'}"
+    sample_id="${sample_id%$'\r'}"
+    read1="${read1%$'\r'}"
+    read2="${read2%$'\r'}"
     [[ -z "$sample_id" ]] && continue
 
     out1="${TRIM_DIR}/${sample_id}_R1.trimmed.fastq.gz"
@@ -43,7 +43,7 @@ while IFS=, read -r sample_id condition read1 read2; do
 done < <(tail -n +2 "$SAMPLES_FILE")
 
 echo "Running FastQC on trimmed reads..."
-fastqc -t "$THREADS" -o "$OUT_FASTQC" "${TRIMMED_FILES[@]}"
+fastqc -t "$THREADS" --outdir "$OUT_FASTQC" "${TRIMMED_FILES[@]}"
 
 echo "Aggregating post-trim QC with MultiQC..."
 multiqc "$FASTP_DIR" "$OUT_FASTQC" -o "$OUT_MULTIQC" --force
